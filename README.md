@@ -2,7 +2,7 @@
 
 [English](README.md) | [日本語](README.ja.md)
 
-This repository contains an Unreal Engine 5.8 plugin and sample project for the InstantRDV technical demo.
+This repository contains an Unreal Engine 5.9 plugin and sample project for the InstantRDV technical demo. Build and runtime have been verified with Unreal Engine 5.9.0 on Windows (D3D12).
 
 InstantRDV incrementally constructs and maintains a GPU voxel scene from rasterization pipeline outputs. RdvGI is a real-time global illumination demo built on InstantRDV. It does not use hardware ray tracing.
 
@@ -159,6 +159,10 @@ Both CVars default to enabled. The Settings Actor defaults for `Enabled` and `Gi
 |---|---:|
 | BBV grid | `64 x 64 x 64` bricks |
 | BBV brick size | `300 cm` |
+| BBV voxels per brick | `8 x 8 x 8` voxels |
+| BBV voxel size | `37.5 cm` (`300 cm / 8`) |
+| BBV total voxel resolution | `512 x 512 x 512` voxels |
+| BBV world-space coverage | `192 x 192 x 192 m` |
 | VSP grid | `16 x 16 x 16` cells per cascade |
 | VSP cell size | `200 cm` |
 | VSP cascade count | `5` |

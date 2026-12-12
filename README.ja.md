@@ -2,7 +2,7 @@
 
 [English](README.md) | [日本語](README.ja.md)
 
-本リポジトリには、InstantRDV デモ実装の Unreal Engine 5.8 向けプラグインとサンプルプロジェクトを含みます。
+本リポジトリには、InstantRDV デモ実装の Unreal Engine 5.9 向けプラグインとサンプルプロジェクトを含みます。Unreal Engine 5.9.0 の Windows（D3D12）環境でビルド・動作確認済みです。
 
 InstantRDV はラスタライズ描画パイプラインの成果物から GPU voxel scene を逐次構築・維持する仕組みです。
 RdvGI は InstantRDV を利用したリアルタイム GI のデモ実装です。ハードウェアレイトレーシングは使用しません。
@@ -161,6 +161,10 @@ CVar では各機能を実行時に無効化できます。
 |---|---:|
 | BBV grid | `64 x 64 x 64` bricks |
 | BBV brick size | `300 cm` |
+| BBV voxels per brick | `8 x 8 x 8` voxels |
+| BBV voxel size | `37.5 cm` (`300 cm / 8`) |
+| BBV total voxel resolution | `512 x 512 x 512` voxels |
+| BBV world-space coverage | `192 x 192 x 192 m` |
 | VSP grid | `16 x 16 x 16` cells per cascade |
 | VSP cell size | `200 cm` |
 | VSP cascade count | `5` |
