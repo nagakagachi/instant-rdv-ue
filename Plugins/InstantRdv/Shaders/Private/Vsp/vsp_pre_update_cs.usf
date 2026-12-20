@@ -501,12 +501,16 @@ void MainCS(uint3 DispatchThreadId : SV_DispatchThreadID)
 
     if (bNewProbe)
     {
-        // 同じCascadeを優先し、無ければ上位Cascadeの近傍ActiveProbeからAtlasを引き継ぐ。
-        if (bEnableWarmStart != 0u &&
-            !VspTrySeedProbeFromNearestActiveProbe(
-            ProbeSamplePosWs,
-            CascadeIndex,
-            ProbeIndex))
+        // 再利用したスロットに前の所有者のAtlasを残さない。
+        bool bSeeded = false;
+        if (bEnableWarmStart != 0u)
+        {
+            bSeeded = VspTrySeedProbeFromNearestActiveProbe(
+                ProbeSamplePosWs,
+                CascadeIndex,
+                ProbeIndex);
+        }
+        if (!bSeeded)
         {
             VspClearProbeAtlas(ProbeIndex);
         }
